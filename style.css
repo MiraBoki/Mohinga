@@ -1,0 +1,308 @@
+:root {
+  --primary-color: #e32811;
+  --secondary-color: #ffe5d5;
+  --star-color: #ffa600;
+
+  /* Font sizes */
+  --fs-xxl: 9vw;
+  --fs-xl: 3rem;
+  --fs-lg: 2rem;
+  --fs-md: 1.5rem;
+  --fs-sm: 1.25rem;
+
+  /* Spacing */
+  --space-xxs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.25rem;
+  --space-xl: 2rem;
+}
+
+@font-face{
+    font-family: MyanmarKhyay;
+    src: url("assets/MyanmarKhyay.ttf");
+}
+
+*
+,*::before
+,*::after{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Smooch Sans", sans-serif;
+}
+
+body{
+    font-family: "Smooch Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+
+    background-color: var(--secondary-color);
+}
+
+main{
+    height: 100vh;
+    /* padding: var(--space-sm) var(--space-sm); */
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Heading Part  */
+
+.flag-img{
+    margin: var(--space-lg) var(--space-lg)
+}
+
+.heading{
+    color: var(--primary-color);
+    font-weight: 500;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    /* text-align: center; */
+
+    user-select: none;
+}
+
+.heading strong{
+    font-family: "MyanmarKhyay";
+    font-size: var(--fs-xl);
+}
+
+.heading p{
+    font-size: var(--fs-lg);
+}
+
+.heading p span{
+    font-size: var(--fs-xl);
+    font-weight: 700;
+}
+
+/* Heading Part  */
+
+
+/* Mohinga Image part  */
+
+.main-img-container{
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.order-img-container{
+    height: 0;
+    overflow: hidden;
+    transition: all .3s ease;
+}
+
+.img-container{
+    position: relative;
+}
+
+.img-container #mask{
+    position: absolute;
+    inset: 0;
+    clip-path: circle(35.2% at 50% 86%);
+}
+
+
+.img-container img{
+    display: block;
+    transform: scale(.8);
+    transform-origin: bottom;
+    z-index: -1;
+}
+
+.order-btn-container{
+    position: absolute;
+    top: 25%;
+    left: 60%;
+
+    width: 120px;
+    height: 120px;
+
+    background-color: var(--primary-color);
+    color: #fff;
+    border-radius: 50%;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    transition: all .3s ease;    
+}
+.order-btn-container:hover , .order-btn-container.hovering{
+    transform: scale(1.1);
+    background-color: green;
+
+}
+
+.order-btn-container:hover .order-img-container,
+.order-btn-container.hovering .order-img-container{
+    height: 30px;
+}
+
+.order-btn-container span{
+    font-weight: 500;
+    font-size: var(--fs-md);
+}
+
+/* Mohinga Image part  */
+
+
+/* Footer  */
+
+.footer{
+    height: 100vh;
+
+    /* flex-grow: 1; */
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+
+    padding: var(--space-md);
+}
+
+
+/* Review  */
+
+
+
+/* Review  */
+
+.reviewer{
+    width: 50%;
+    font-weight: 500;
+    font-size: var(--fs-md);
+
+    position: relative;
+
+    transform: translateX(-20px);
+    opacity: 0;
+    animation: fadeIn .7s ease-in forwards;
+}
+
+
+.star-icon{
+    opacity: 0;
+    animation: starFadeIn .5s ease-in forwards;
+}
+
+.star-icon:nth-child(1){
+    animation-delay: .1s;
+}
+.star-icon:nth-child(2){
+    animation-delay: .2s;
+}
+.star-icon:nth-child(3){
+    animation-delay: .3s;
+}
+.star-icon:nth-child(4){
+    animation-delay: .4s;
+}
+.star-icon:nth-child(5){
+    animation-delay: .5s;
+}
+
+.star-icon.faded{
+    opacity: .3 !important;
+}
+
+.bio-switch-btns{
+    display: flex;
+    gap: var(--space-xl);
+    font-size: var(--fs-lg);
+    font-weight: 800;
+
+    position: absolute;
+    left:18%;
+    bottom: 5px;
+
+    user-select: none;
+    cursor: pointer;
+    z-index: 999;
+}
+
+/* Review Animation  */
+
+@keyframes fadeIn{
+    to{
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes starFadeIn{
+    to{
+        opacity: 1;
+    }
+}
+
+/* Review Animation  */
+
+/* Review  */
+
+/* Contact  */
+
+.contacts-img-container{
+    display: flex;
+    justify-content: end;
+    gap: var(--space-xs);
+}
+
+.contacts-img-container img{
+    opacity: .6;
+    transition: all .3s ease-in;
+}
+.contacts-img-container img:hover{
+    transform: scale(1.4);
+    opacity: 1;
+}
+
+.contact-info a{
+    color: var(--primary-color);
+
+    display: flex;
+    justify-content: end;
+
+    font-size: var(--fs-md);
+    font-weight: 500;
+    text-decoration: none;
+
+    transition: text-decoration .3s ease-in;
+    position: relative;
+
+    transition: all .3s ease;
+}
+.contact-info a::after{
+    content: '';
+
+    width: 0;
+    height: 1px;
+    background-color: var(--primary-color);
+
+    position: absolute;
+    bottom: 0;
+
+    transition: all .3s ease;
+}
+.contact-info a:hover{
+    font-weight: 700;
+}
+.contact-info a:hover::after{
+    width: 100%;
+}
+
+/* Contact  */
+
+/* Footer  */
